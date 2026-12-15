@@ -149,7 +149,8 @@ a { color: inherit; }
   border-bottom: 2px dashed rgba(31, 58, 95, .25);
 }
 .nav li:last-child a { border-bottom: 0; }
-.nav a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.nav a[aria-current="true"],
+.nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 
 .btn.btn--header { display: none; }   /* phone: Call lives in the bottom bar */
 
@@ -623,3 +624,6 @@ a { color: inherit; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Empty contact page: keeps the footer from jumping up under the header */
+.page-empty { min-height: 50vh; }
