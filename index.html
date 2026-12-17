@@ -305,6 +305,15 @@
     </div>
   </footer>
 
+  <section class="section section--white" id="client-demo" aria-labelledby="client-demo-title">
+    <div class="container">
+      <h2 class="section-title" id="client-demo-title">Client Data Demo</h2>
+      <p class="lead">Selected details from the client records.</p>
+      <p class="lead" id="client-status" role="status" aria-live="polite">Loading client data...</p>
+      <ul class="cards" id="client-list" aria-label="Client records"></ul>
+    </div>
+  </section>
+
   <!-- Phone only: sticky Call and Text bar -->
   <div class="mobile-bar" role="group" aria-label="Quick contact">
     <a class="btn btn--call" href="tel:+19011112222" data-fill="tel">
@@ -320,5 +329,68 @@
 
   <script src="vendor/qrcode.js"></script>
   <script src="script.js"></script>
+  <!-- ── SUPABASE ── -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      const SUPABASE_URL = 'https://otuocnbejbjjjzkpnffn.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_sqQuk4E796GLxnSdDYFiYw_K3ltYtAv';
+
+      const { createClient } = supabase;
+      const db = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      async function fetchClients() {
+        const clientStatus = document.getElementById('client-status');
+        const clientList = document.getElementById('client-list');
+
+        try {
+          const { data, error } = await db
+            .from('clients')
+            .select('full_name, bill, num_of_kids');
+
+          if (error) {
+            console.error('Error fetching clients:', error);
+            clientStatus.textContent = 'Client data could not be loaded.';
+            return;
+          }
+
+          if (!data.length) {
+            clientStatus.textContent = 'No client records are available.';
+            return;
+          }
+
+          data.forEach(client => {
+            const card = document.createElement('li');
+            card.className = 'info-card';
+
+            const name = document.createElement('h3');
+            name.textContent = client.full_name || 'Name not provided';
+            card.appendChild(name);
+
+            const bill = client.bill == null
+              ? 'Not provided'
+              : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Number(client.bill));
+            const billDetail = document.createElement('p');
+            billDetail.textContent = 'Bill: ' + bill;
+            card.appendChild(billDetail);
+
+            const children = client.num_of_kids == null
+              ? 'Not provided'
+              : client.num_of_kids + (client.num_of_kids === 1 ? ' child' : ' children');
+            const childrenDetail = document.createElement('p');
+            childrenDetail.textContent = 'Children: ' + children;
+            card.appendChild(childrenDetail);
+
+            clientList.appendChild(card);
+          });
+
+          clientStatus.textContent = 'Showing ' + data.length + ' client record' + (data.length === 1 ? '.' : 's.');
+        } catch (error) {
+          console.error('Unexpected error fetching clients:', error);
+          clientStatus.textContent = 'Client data could not be loaded.';
+        }
+      }
+
+      fetchClients();
+    </script>
 </body>
 </html>
