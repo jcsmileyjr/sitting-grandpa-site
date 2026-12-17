@@ -627,3 +627,47 @@ a { color: inherit; }
 
 /* Empty contact page: keeps the footer from jumping up under the header */
 .page-empty { min-height: 50vh; }
+
+/* ==========================================================================
+   About page
+   ========================================================================== */
+.teaser-link { margin-top: 20px; }
+
+.about-intro { padding: 32px 0 48px; }
+.about-intro__grid { display: grid; gap: 28px; align-items: center; }
+.about-intro h1 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(36px, 9vw, 56px);
+  line-height: 1.05;
+}
+.about-intro .catchphrase { margin-top: 10px; font-size: clamp(28px, 6vw, 32px); }
+.about-intro .lead { margin-top: 14px; }
+.about-intro .cta { margin-top: 22px; }
+
+.about-portrait { display: grid; justify-items: center; }
+.portrait {
+  display: block;
+  width: clamp(200px, 60vw, 260px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--cream);
+  border: 8px solid var(--yellow);                           /* thick yellow ring */
+  box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--navy);   /* thin outer ring */
+  margin: 10px 0 8px;
+}
+
+.cards--two { margin-top: 24px; }
+.cta--center { justify-content: center; }
+.about-close .cta { margin-top: 20px; }
+
+@media (min-width: 700px) {
+  .cards--two { grid-template-columns: 1fr 1fr; max-width: 760px; }
+  .about-close .cta { justify-content: center; }
+}
+@media (min-width: 900px) {
+  .about-intro { padding: 56px 0 72px; }
+  .about-intro__grid { grid-template-columns: 1.2fr .8fr; gap: 56px; }
+}
