@@ -671,3 +671,44 @@ a { color: inherit; }
   .about-intro { padding: 56px 0 72px; }
   .about-intro__grid { grid-template-columns: 1.2fr .8fr; gap: 56px; }
 }
+
+/* ==========================================================================
+   About page: Why I started + What makes Grandpa different
+   ========================================================================== */
+.story { display: grid; gap: 28px; align-items: center; }
+.story__copy .lead + .lead { margin-top: 12px; }
+
+.pullquote {
+  justify-self: start;
+  padding: 22px 26px 18px;
+  background: var(--cream);
+  border: 2px solid var(--navy);
+  border-radius: 20px;
+  box-shadow: 6px 7px 0 var(--yellow);
+  transform: rotate(-1.5deg);
+}
+.pullquote blockquote { margin: 0; }
+.pullquote p {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: clamp(34px, 8vw, 46px);
+  line-height: 1.1;
+}
+.pullquote figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Three cards: one column on phones, two on tablets (last card full width), three on desktop */
+@media (min-width: 700px) {
+  .cards.cards--three > li:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) {
+  .story { grid-template-columns: 1.3fr .7fr; gap: 56px; }
+  .pullquote { justify-self: center; }
+  .cards.cards--three { grid-template-columns: repeat(3, 1fr); }
+  .cards.cards--three > li:last-child { grid-column: auto; }
+}
