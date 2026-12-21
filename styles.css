@@ -712,3 +712,162 @@ a { color: inherit; }
   .cards.cards--three { grid-template-columns: repeat(3, 1fr); }
   .cards.cards--three > li:last-child { grid-column: auto; }
 }
+
+/* ==========================================================================
+   Reviews: Trust section list, review form, admin page
+   ========================================================================== */
+
+/* ---------- Trust section: several approved reviews ---------- */
+.testimonials { display: grid; gap: 16px; }
+.stars .icon--off { fill: none; }
+.reviews__cta { margin-top: 20px; }
+
+/* ---------- Review form ---------- */
+.review-form { display: grid; gap: 22px; margin-top: 24px; max-width: 620px; }
+.field { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field > label,
+.field > legend { padding: 0; font-weight: 800; font-size: 17px; }
+.field .hint { font-weight: 700; font-size: 15px; }
+.field__help { font-size: 15px; font-weight: 700; }
+
+.review-form input[type="text"],
+.review-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 17px;
+}
+.review-form textarea { min-height: 140px; resize: vertical; }
+.review-form [aria-invalid="true"] { box-shadow: 0 0 0 3px var(--coral); }
+
+/* Error text: navy on cream with a dashed coral edge, so it stays readable (coral text would fail contrast) */
+.field__error {
+  padding: 6px 10px;
+  background: var(--white);
+  border-left: 4px dashed var(--coral);
+  font-weight: 800;
+  font-size: 15px;
+}
+.field__error[hidden] { display: none; }
+
+/* Star rating: real radio buttons, drawn as stars */
+.rating__stars { display: flex; gap: 2px; }
+.rating__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rating__label {
+  display: inline-grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  cursor: pointer;
+  color: var(--navy);
+  border-radius: 8px;
+}
+.rating__label .icon { width: 34px; height: 34px; fill: var(--white); stroke: var(--navy); }
+.rating__label.is-on .icon { fill: var(--yellow); }
+.rating__input:focus-visible + .rating__label { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+.check-row { display: flex; align-items: flex-start; gap: 12px; }
+.check-row input { flex: none; width: 26px; height: 26px; margin: 2px 0 0; accent-color: var(--navy); }
+.check-row label { font-weight: 700; }
+
+/* Spam trap: off-screen, not display:none (some bots skip hidden fields) */
+.hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+.form-status { min-height: 1.5em; font-weight: 800; }
+.form-status:empty { min-height: 0; }
+.form-status--ok,
+.form-status--error {
+  padding: 10px 14px;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+}
+.form-status--ok { border-left: 8px solid var(--sage); }
+.form-status--error { border-left: 8px dashed var(--coral); }
+
+/* ---------- Admin page ---------- */
+.admin-page { padding-bottom: 0; }
+
+.demo-banner {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--yellow);
+  border: 2px dashed var(--navy);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.tabs { display: flex; gap: 6px; margin-top: 24px; border-bottom: 2px solid var(--navy); }
+.tab {
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--cream);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: -2px;
+}
+.tab[aria-selected="true"] { background: var(--white); box-shadow: inset 0 4px 0 var(--yellow); }
+.tabpanel { padding-top: 20px; }
+.tabpanel[hidden] { display: none; }
+
+.admin__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.chip-btn[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+.chip-btn__n { margin-left: 4px; padding: 1px 8px; background: var(--yellow); color: var(--navy); border-radius: 999px; font-size: 13px; }
+
+.admin .form-status { margin-top: 14px; }
+
+.review-list { display: grid; gap: 16px; margin-top: 16px; }
+.review-card {
+  padding: 18px 20px;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 20px;
+  box-shadow: 4px 5px 0 var(--yellow);
+}
+.review-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.review-card__name { font-family: var(--font-head); font-weight: 600; font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+.review-card__who .stars { margin: 4px 0 0; }
+.review-card__meta { margin-top: 6px; font-size: 14px; font-weight: 700; }
+.review-card__text { margin-top: 10px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.review-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.review-card__ask { font-weight: 800; }
+
+.status-chip {
+  flex: none;
+  padding: 3px 12px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--yellow);
+}
+.status-chip--approved { background: var(--sage); }
+.status-chip--rejected { background: var(--white); border-style: dashed; }
+
+.btn--approve { background: var(--sage); }
+.btn--approve:hover { background: #bcdac5; }
+.btn--danger { border-style: dashed; border-color: var(--coral); }
+.btn--confirm { background: var(--navy); color: var(--white); }
+.btn--confirm:hover { background: #162b47; }

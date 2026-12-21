@@ -210,15 +210,20 @@
         <p class="lead"><span class="draft">DRAFT</span> Background checked, CPR certified, references available. Copies on request. Just call or text and ask.</p>
 
         <h3 class="sub-title" id="parents-title">A word from the parents</h3>
-        <figure class="testimonial" aria-labelledby="parents-title">
-          <div class="stars" aria-hidden="true">
-            <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
-          </div>
-          <blockquote>
-            <p>Grandpa Smiley is the 'Real OG'. No matter how active my son was, Grandpa Smiley was right there with him. Cycling, running, sports, and play on the playground. All day, nothing but net.</p>
-          </blockquote>
-          <figcaption>A parent</figcaption>
-        </figure>
+        <!-- Reviews come from the database (reviews-trust.js). The quote inside this box is the FALLBACK:
+             it stays if the database has no approved reviews or cannot be reached. -->
+        <div class="testimonials" id="reviews-list" role="group" aria-labelledby="parents-title">
+          <figure class="testimonial" aria-labelledby="parents-title">
+            <div class="stars" aria-hidden="true">
+              <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+            </div>
+            <blockquote>
+              <p>Grandpa Smiley is the 'Real OG'. No matter how active my son was, Grandpa Smiley was right there with him. Cycling, running, sports, and play on the playground. All day, nothing but net.</p>
+            </blockquote>
+            <figcaption>A parent</figcaption>
+          </figure>
+        </div>
+        <p class="reviews__cta"><a class="btn btn--text" href="review.html"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Leave a review</a></p>
       </div>
     </section>
 
@@ -331,6 +336,8 @@
   <script src="script.js"></script>
   <!-- ── SUPABASE ── -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="reviews-trust.js"></script>
     <script>
       const SUPABASE_URL = 'https://otuocnbejbjjjzkpnffn.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_sqQuk4E796GLxnSdDYFiYw_K3ltYtAv';
