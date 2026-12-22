@@ -39,3 +39,12 @@ Notes
   - Reject keeps the row (a "soft" delete). Delete removes it for good (a "hard" delete).
   - Everything a parent types is shown with textContent, so typed HTML is displayed as plain text and never runs.
   - The honeypot field on the review form is a simple spam trap. There is no rate limit; add one in the database if spam appears.
+
+----------------------------------------------------------------------
+SERVICES PAGE  -  services.html
+----------------------------------------------------------------------
+  - Cards only (no tables), first-person voice, all text marked DRAFT until you edit it.
+  - No prices on purpose: the page says "call or text for a quote". Add rates later if you want them public.
+  - Splash pad and Doctor visits are "Coming soon" cards. To make one live, remove its "soon" span and the info-card--soon class, and rewrite its text.
+  - Only the safety promises you confirmed are listed (arm's reach near water, child car seat, receipts). Do not add an insurance claim until it is confirmed.
+  - The "Services" link in every header and footer now points to services.html. The home page keeps a short Services section with a "See all services" button.

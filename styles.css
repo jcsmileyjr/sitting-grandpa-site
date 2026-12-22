@@ -871,3 +871,26 @@ a { color: inherit; }
 .btn--danger { border-style: dashed; border-color: var(--coral); }
 .btn--confirm { background: var(--navy); color: var(--white); }
 .btn--confirm:hover { background: #162b47; }
+
+/* ==========================================================================
+   Services page
+   ========================================================================== */
+.services-intro .lead { max-width: 56ch; }
+
+/* "Coming soon" cards: dashed edge and a small sage label */
+.soon {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  vertical-align: 3px;
+  background: var(--sage);
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.info-card--soon { border-style: dashed; }
