@@ -72,11 +72,55 @@
     </div>
   </header>
 
-  <!-- ===================== CONTACT PAGE (empty for now) =====================
-       THINGS TO EDIT: build this page's content inside <main>. The header, footer
-       and phone Call/Text bar already match the home page. -->
-  <main id="main" class="page-empty">
-    <h1 class="visually-hidden">Contact</h1>
+  <!-- ===================== CONTACT ===================== -->
+  <main id="main">
+    <section class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <h1 class="section-title" id="contact-title">Keep Grandpa close</h1>
+        <p class="catchphrase">A quick call or text can get little adventures started.</p>
+
+        <div class="contact">
+          <div class="contact__main">
+            <h2 class="section-title">Let's talk about your family</h2>
+
+            <div class="cta" role="group" aria-label="Contact Grandpa">
+              <a class="btn btn--primary" href="tel:+19011112222" data-fill="tel">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Grandpa
+              </a>
+              <a class="btn btn--text" href="sms:+19011112222" data-fill="sms">
+                <svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Text
+              </a>
+              <button type="button" class="btn btn--save" data-action="save">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Save Contact
+              </button>
+            </div>
+
+            <!--
+              THINGS TO EDIT: phone number and email.
+              Change them ONCE in the CONFIG block at the top of script.js and they update
+              everywhere. (The copies below are what shows if JavaScript is off.)
+            -->
+            <p class="contact-line">
+              <a class="contact-link" href="tel:+19011112222" data-fill="tel">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-fill="phone-text">901-111-2222</span>
+              </a>
+            </p>
+            <p class="contact-line">
+              <a class="contact-link" href="mailto:jcsmiley123@gmail.com" data-fill="mailto">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-fill="email-text">jcsmiley123@gmail.com</span>
+              </a>
+            </p>
+
+            <button type="button" class="btn btn--share" data-action="share">
+              <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Share
+            </button>
+          </div>
+
+          <!-- Contact code: script.js draws a QR code of this page's web address here. -->
+          <div class="qr" id="qr" role="img" aria-label="QR code that opens this page"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
@@ -107,8 +151,10 @@
   </div>
 
 
+  <canvas id="confetti" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="vendor/qrcode.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

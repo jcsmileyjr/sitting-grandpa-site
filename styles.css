@@ -611,9 +611,6 @@ a { color: inherit; }
   }
 }
 
-/* Empty contact page: keeps the footer from jumping up under the header */
-.page-empty { min-height: 50vh; }
-
 /* ==========================================================================
    About page
    ========================================================================== */
