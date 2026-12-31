@@ -164,6 +164,7 @@ a { color: inherit; }
   color: var(--navy);
   border: 2px solid var(--navy);
   border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(31, 58, 95, 0.40);
   cursor: pointer;
 }
 .js .menu-btn { display: inline-grid; }
@@ -181,6 +182,7 @@ a { color: inherit; }
   padding: 0 18px;
   border: 2px solid var(--navy);
   border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(31, 58, 95, 0.40);
   font-family: var(--font-body);
   font-size: 17px;
   font-weight: 800;
@@ -190,7 +192,11 @@ a { color: inherit; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:active { transform: translateY(1px); }
+.btn:active,
+.menu-btn:active {
+  box-shadow: 0 1px 3px rgba(31, 58, 95, 0.28);
+  transform: translateY(2px);
+}
 
 .btn--primary {                    /* the main call to action */
   min-height: 60px;
