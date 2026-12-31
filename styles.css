@@ -581,7 +581,15 @@ a { color: inherit; }
   .nav ul { flex-direction: row; gap: 4px; }
   .nav a { min-height: 44px; padding: 0 14px; border-bottom: 0; border-radius: 8px; font-size: 17px; }
   .nav a:hover { background: var(--white); }
-  .btn.btn--header { display: inline-flex; min-height: 44px; }
+  .btn.btn--header {
+    display: inline-flex;
+    min-height: 44px;
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+    box-shadow: 0 4px 8px rgba(31, 58, 95, 0.40);
+  }
+  .btn.btn--header:hover { background: #162b47; }
 
   .hero { padding: 56px 0 72px; }
   .hero__grid { grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
